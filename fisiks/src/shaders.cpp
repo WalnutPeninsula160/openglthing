@@ -36,13 +36,34 @@ Program::Program(std::vector<GLenum> Buffers) {
 		buffers.insert({buffer, {0,0}});
 }
 
-Program::framebuffer(GLenum InternalFormat, GLsizei w, GLsizei h, GLenum Attachment) {
+Program::framebuffer(GLenum InternalFormat, GLsizei w, GLsizei h, GLenum Attachment, glm::mat4 *projection) {
+	// create a new framebuffer
 	glGenRenferbuffers(1, &framebuffer);
 	glBindRenderbuffer(GL_RENDERBUFFER, framebuffer);
+	// create the framebuffers texture
+	glGenTexture(1, &framebuffer_tex);
+	glBindTexture(GL_TEXTURE_2D, framebuffer_tex);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, w, h, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glBindTexture(GL_TEXTURE_2D, 0);
+	// new projection matrix
+	if (projection)
+		*projection = glm::perspective(glm::radiand(45.f), (float)w/(float)h, 0.1f, 100.f);
+	// attach framebuffer texture
+	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, framebuffer_tex, 0);
+	// create the framebuffer render buffer
+	glGenRenderbuffer(1, &framebuffer_renderbuffer);
+	glBindRenderbuffer(GL_RENDERBUFFER, framebuffer_renderbuffer);
 	glRenderbufferStorage(GL_RENDERBUFFER, InternalFormat, w, h);
-	glFramebufferRenderbuffer(GL_FRAMEBUFFER, Attachment, GL_RENDERBUFFER, framebuffer);
 	glBindRenderbuffer(GL_RENDERBUFFER, 0);
+	// attach the render buffer
+	glFramebufferRenderbuffer(GL_FRAMEBUFFER, Attachment, GL_RENDERBUFFER, framebuffer);
 }
+
+Program::framebuffer_texture() {}
+
+Program::framebuffer_renderbuffer() {}
 
 Program::~Program() {}
 

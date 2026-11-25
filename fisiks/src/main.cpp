@@ -137,6 +137,8 @@ int main() {
 		{5 * sizeof(float), 5 * sizeof(float), 5 * sizeof(float)},
 		{(void*)0, (void*)(3 * sizeof(float)), (void*)(6 * sizeof(float))}
 	);
+	shaders.buffer_data(GL_ARRAY_BUFFER, sizeof(cube_vertex_data), cube_vertex_data, GL_STATIC_DRAW);
+	shaders.buffer_data(GL_ELEMENT_ARRAY_BUFFER, sizeof(cube_element_data), cube_element_data, GL_STATIC_DRAW);
 	glfwTerminate();
 	return 0;
 }
