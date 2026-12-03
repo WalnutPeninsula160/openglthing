@@ -26,13 +26,20 @@ typedef struct {
 	GLuint id;
 } buffer_t;
 
+typedef struct {
+	GLuint id;
+	void *data_ptr;
+	void *func_ptr;
+} uniform_t;
+
 class Program {
 	private:
 	public:
 		std::unordered_map<GLenum, buffer_t> buffers;
 		size_t vertex_size;
 		GLuint shader_program, VAO, framebuffer {};
-		std::vector<GLuint> uniform_ids;
+		GLsizei width, height;
+		std::vector<uniform_t> uniform_ids;
 		Program(std::vector<GLenum> buffers);
 		Program(std::vector<Glenum> buffers, bool framebuffer);
 		~Program();
