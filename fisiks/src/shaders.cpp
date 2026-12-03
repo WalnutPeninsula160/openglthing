@@ -44,7 +44,7 @@ Program::framebuffer(GLsizei w, GLsizei h, glm::mat4 *projection) {
 		*projection = glm::perspective(glm::radiand(45.f), (float)w/(float)h, 0.1f, 100.f);
 }
 
-Program::framebuffer_texture(GLenum texture_target, GLint internal_format, GLenum format, GLenum type, GLenum attachment) {
+Program::framebuffer_texture(GLenum target, GLint internal_format, GLenum format, GLenum type, GLenum attachment) {
 	// create the framebuffers texture
 	glGenTexture(1, &framebuffer_tex);
 	glBindTexture(GL_TEXTURE_2D, framebuffer_tex);
@@ -56,7 +56,7 @@ Program::framebuffer_texture(GLenum texture_target, GLint internal_format, GLenu
 	glFramebufferTexture2D(texture_target, attachment, GL_TEXTURE_2D, framebuffer_tex, 0);
 }
 
-Program::framebuffer_renderbuffer(GLenum renderbuffer_target, GLenum internal_format, GLenum attachment) {
+Program::framebuffer_renderbuffer(GLenum target, GLenum internal_format, GLenum attachment) {
 	// create the framebuffer render buffer
 	glGenRenderbuffer(1, &framebuffer_renderbuffer);
 	glBindRenderbuffer(GL_RENDERBUFFER, framebuffer_renderbuffer);
