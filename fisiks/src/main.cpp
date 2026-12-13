@@ -127,7 +127,7 @@ int main() {
 	}
 	glfwGetFramebufferSize(window, &W, &H);
 	glViewport(0, 0, W, H);
-	Program shaders = Program(GL_ARRAY_BUFFER, GL_ELEMENT_ARRAY_BUFFER);
+	Program shaders = Program({GL_ARRAY_BUFFER, GL_ELEMENT_ARRAY_BUFFER});
 	shaders.compile_shader(vertex_shader_path, GL_VERTEX_SHADER);
 	shaders.compile_shader(fragment_shader_path, GL_FRAGMENT_SHADER);
 	shaders.configure_VA_attribs(

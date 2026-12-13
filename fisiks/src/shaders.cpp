@@ -36,34 +36,39 @@ Program::Program(std::vector<GLenum> Buffers) {
 		buffers.insert({buffer, {0,0}});
 }
 
-Program::framebuffer(GLsizei w, GLsizei h, glm::mat4 *projection) {
+void Program::config_framebuffer(GLsizei w, GLsizei h, glm::mat4 *projection) {
 	width = w;
 	height = h;
 	// new projection matrix
 	if (projection)
-		*projection = glm::perspective(glm::radiand(45.f), (float)w/(float)h, 0.1f, 100.f);
+		*projection = glm::perspective(glm::radians(45.f), (float)w/(float)h, 0.1f, 100.f);
 }
 
-Program::framebuffer_texture(GLenum target, GLint internal_format, GLenum format, GLenum type, GLenum attachment) {
+void Program::config_framebuffer_texture(GLenum target, GLint internal_format, GLenum format, GLenum type, GLenum attachment) {
+	glBindFramebuffer(GL_FRAMEBUFFER, framebuffer.fbo);
 	// create the framebuffers texture
-	glGenTexture(1, &framebuffer_tex);
-	glBindTexture(GL_TEXTURE_2D, framebuffer_tex);
+	glGenTextures(1, &framebuffer.tex);
+	glBindTexture(GL_TEXTURE_2D, framebuffer.tex);
 	glTexImage2D(GL_TEXTURE_2D, 0, internal_format, width, height, 0, format, type, NULL);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 	glBindTexture(GL_TEXTURE_2D, 0);
 	// attach framebuffer texture
-	glFramebufferTexture2D(texture_target, attachment, GL_TEXTURE_2D, framebuffer_tex, 0);
+	glFramebufferTexture2D(GL_FRAMEBUFFER, attachment, GL_TEXTURE_2D, framebuffer.tex, 0);
+	if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+		std::cerr << "Could not properly configure framebuffer texture\n";
+	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-Program::framebuffer_renderbuffer(GLenum target, GLenum internal_format, GLenum attachment) {
+void Program::config_framebuffer_renderbuffer(GLenum target, GLenum internal_format, GLenum attachment) {
+	glBindFramebuffer(GL_FRAMEBUFFER, framebuffer.fbo);
 	// create the framebuffer render buffer
-	glGenRenderbuffer(1, &framebuffer_renderbuffer);
-	glBindRenderbuffer(GL_RENDERBUFFER, framebuffer_renderbuffer);
+	glGenRenderbuffers(1, &framebuffer.rbo);
+	glBindRenderbuffer(GL_RENDERBUFFER, framebuffer.rbo);
 	glRenderbufferStorage(GL_RENDERBUFFER, internal_format, width, height);
 	glBindRenderbuffer(GL_RENDERBUFFER, 0);
 	// attach the render buffer
-	glFramebufferRenderbuffer(renderbuffer_target, attachment, GL_RENDERBUFFER, framebuffer);
+	glFramebufferRenderbuffer(GL_FRAMEBUFFER, attachment, GL_RENDERBUFFER, framebuffer.fbo);
 }
 
 Program::~Program() {}
@@ -152,10 +157,11 @@ void Program::configure_VA_attribs(std::vector<GLenum> types, std::vector<GLint>
 
 void Program::draw_object(Object *obj) {
 	glBindVertexArray(VAO);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, buffers[].id);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, buffers[GL_ELEMENT_ARRAY_BUFFER].id);
 	// use program and pass uniforms
 	glUseProgram(shader_program);
-	for (size_t i {}; 
+	for (size_t i {}; i < uniforms.length(); i++) {
+		func_ptr(data_ptr);
 	// actually draw the object
 	if (obj->instances > 1) {
 		glDrawElementsInstanced(obj->mode, obj->indices, obj->index_type, obj->indices_ptr, obj->instances);
