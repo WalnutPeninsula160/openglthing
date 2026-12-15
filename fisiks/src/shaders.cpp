@@ -160,8 +160,9 @@ void Program::draw_object(Object *obj) {
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, buffers[GL_ELEMENT_ARRAY_BUFFER].id);
 	// use program and pass uniforms
 	glUseProgram(shader_program);
-	for (size_t i {}; i < uniforms.length(); i++) {
-		func_ptr(data_ptr);
+	glUniform3fv(glGetUniformLocation(shader_program, "viewPos"), uniforms.at(0).data);
+	glUniform3fv(glGetUniformLocation(shader_program, "material.ambient"), uniforms.at(1).data);
+	glUniform3fv
 	// actually draw the object
 	if (obj->instances > 1) {
 		glDrawElementsInstanced(obj->mode, obj->indices, obj->index_type, obj->indices_ptr, obj->instances);

@@ -21,18 +21,17 @@
 
 class Object;
 
-using buffer_t = struct {
+struct buffer_t {
 	GLsizei siz {};
 	GLuint id {};
 };
 
-using uniform_t = struct {
+struct uniform_t {
 	GLuint id {};
 	void *data_ptr = nullptr;
-	void *func_ptr = nullptr;
 };
 
-using framebuffer_t = struct {
+struct framebuffer_t {
 	GLuint fbo {};
 	GLuint tex {};
 	GLuint rbo {};
@@ -51,7 +50,6 @@ class Program {
 		std::vector<glm::mat3> Normalize;
 		glm::mat4 projection, view;
 		Program(std::vector<GLenum> buffers);
-		Program(std::vector<GLenum> buffers, bool framebuffer);
 		~Program();
 		void compile_shader(const char *source, GLenum type);
 		void buffer_data(GLenum buffer_type, GLsizeiptr siz, const void *data, GLenum usage);

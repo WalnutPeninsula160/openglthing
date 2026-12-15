@@ -1,10 +1,10 @@
 #version 330 core
 
 struct Material {
-	vec3 ambient;
-	vec3 diffuse;
-	vec3 specular;
-	float shiny;
+	sampler2D ambient;
+	sampler2D diffuse;
+	sampler2D specular;
+	sampler2D shiny;
 };
 
 struct PointLight {
@@ -32,7 +32,7 @@ in vec3 FragPos;
 in vec3 fragNormal;
 
 uniform vec3 viewPos;
-uniform Material material;
+uniform sampler2D material;
 uniform PointLight light;
 uniform sampler2D TEX;
 
