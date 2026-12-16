@@ -24,7 +24,7 @@ typedef struct {
 	float shiny;
 } MATERIAL;
 
-void initMaterial(MATERIAL *mat, GLuint ambient, GLuint diffuse, GLuint specular, float shiny);
+void initMaterial(MATERIAL *mat, GLuint ambient, GLuint diffuse, GLuint specular, GLuint shiny);
 
 GLuint newImageTexture(unsigned char *tex_data, GLsizei w, GLsizei h);
 template <typename T>

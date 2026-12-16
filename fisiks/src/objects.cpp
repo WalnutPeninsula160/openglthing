@@ -3,11 +3,11 @@
 #include <cstdint>
 #include <cassert>
 
-void initMaterial(MATERIAL *mat, GLuint ambient_tex, GLuint diffuse_tex, GLuint specular_tex, float shiny_scal) {
-	mat->ambient = ambient_tex;
-	mat->diffuse = diffuse_tex;
-	mat->specular = specular_tex;
-	mat->shiny = shiny_scal;
+// data for ambient, diffuse, specular are expected to be of format GL_RGB and shiny is expected to be GL_RED
+void initMaterial(MATERIAL *mat, void *ambient, void *diffuse, void *specular, void *shiny) {
+	glGenTextures(4, mat);
+	glBindTexture(GL_TEXTURE_2D, mat->ambient);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, );
 }
 
 GLuint newImageTextures(unsigned char *tex_data, GLsizei w, GLsizei h) {
