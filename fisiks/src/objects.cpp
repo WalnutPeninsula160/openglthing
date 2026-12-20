@@ -4,13 +4,13 @@
 #include <cassert>
 
 // data for ambient, diffuse, specular are expected to be of format GL_RGB and shiny is expected to be GL_RED
-void initMaterial(MATERIAL *mat, void *ambient, void *diffuse, void *specular, void *shiny) {
+void initMaterial(MATERIAL *mat, TEX_INIT ambient, TEX_INIT diffuse, TEX_INIT specular, TEX_INIT shiny) {
 	glGenTextures(4, mat);
-	glBindTexture(GL_TEXTURE_2D, mat->ambient);
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, );
+	if (ambient.pixage)
+	imageTexture(ambient.data, width, height, GL_RGB, GL_RGB, GL_UNSIGNED_BYTE);
 }
 
-GLuint newImageTextures(unsigned char *tex_data, GLsizei w, GLsizei h) {
+GLuint imageTexture(void *tex_data, GLsizei w, GLsizei h, GLint internalformat, GLenum format, GLenum type) {
 	unsigned char magenta[4] = {255, 0, 255, 255};
 	GLuint texture;
 	glGenTextures(1, &texture);
@@ -20,17 +20,16 @@ GLuint newImageTextures(unsigned char *tex_data, GLsizei w, GLsizei h) {
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 	if (tex_data)
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, tex_data);
+		glTexImage2D(GL_TEXTURE_2D, 0, internalformat, w, h, 0, format, type, tex_data);
 	else {
 		std::cerr << "Invalid texture data pointer. Using default magenta instead\n";
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, magenta);
+		glTexImage2D(GL_TEXTURE_2D, 0, internalformat, 1, 1, 0, format, type, magenta);
 	}
 	glBindTexture(GL_TEXTURE_2D, 0);
 	return texture;
 }
 
-template <typename T>
-GLuint newColorTexture(std::vector<T> color, GLenum t) {
+GLuint newColorTexture(void *color, GLenum t) {
 	GLuint texture;
 	glGenTextures(1, &texture);
 	glBindTexture(GL_TEXTURE_2D, texture);

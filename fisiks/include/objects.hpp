@@ -17,18 +17,27 @@
 // other include
 #include "shaders.hpp"
 
-typedef struct {
+struct TEX_PARAMI {
+	GLenum pname;
+	GLint param;
+};
+
+struct TEX_INIT {
+	void *data = nullptr;
+	bool pixage;
+};
+
+struct MATERIAL {
 	GLuint ambient;
 	GLuint diffuse;
 	GLuint specular;
-	float shiny;
-} MATERIAL;
+	GLuint shiny;
+};
 
-void initMaterial(MATERIAL *mat, GLuint ambient, GLuint diffuse, GLuint specular, GLuint shiny);
+void initMaterial(MATERIAL *mat, TEX_CONST ambient, TEX_COSNT diffuse, TEX_CONST specular, TEX_CONST shiny);
 
-GLuint newImageTexture(unsigned char *tex_data, GLsizei w, GLsizei h);
-template <typename T>
-GLuint newColorTexture(std::vector<T> color, GLenum t);
+GLuint imageTexture(void *tex_data, GLsizei w, GLsizei h, GLint internalformat, GLenum format, GLenum type);
+GLuint colorTexture(void *color, GLint internalformat, GLenum format, GLenum type);
 
 class Program;
 
