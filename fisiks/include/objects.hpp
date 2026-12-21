@@ -34,7 +34,7 @@ struct MATERIAL {
 	GLuint shiny;
 };
 
-void initMaterial(MATERIAL *mat, TEX_CONST ambient, TEX_COSNT diffuse, TEX_CONST specular, TEX_CONST shiny);
+void initMaterial(MATERIAL *mat, TEX_INIT ambient, TEX_INIT diffuse, TEX_INIT specular, TEX_INIT shiny);
 
 GLuint imageTexture(void *tex_data, GLsizei w, GLsizei h, GLint internalformat, GLenum format, GLenum type);
 GLuint colorTexture(void *color, GLint internalformat, GLenum format, GLenum type);

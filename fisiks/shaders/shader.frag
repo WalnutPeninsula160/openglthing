@@ -4,7 +4,7 @@ struct Material {
 	sampler2D ambient;
 	sampler2D diffuse;
 	sampler2D specular;
-	sampler2D shiny;
+	sampler2D gloss;
 };
 
 struct PointLight {
