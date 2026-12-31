@@ -100,6 +100,16 @@ void keystroke_callback(GLFWwindow *window, int key, int scancode, int action, i
 	}
 }
 
+void uniform_callback(Program *shader, Object *obj, Camera *cam) {
+	for(size_t i {}; i < obj->instances; i++) {
+		glUniformMatrix4fv(glGetUniformLocation(shader, "model"), glm::value_ptr(obj->models.at(i)));
+		glUniformMatrix3fv(glGetUniformLocation(shader, "Normalize"), glm::value_ptr(obj->Normals.at(i)));
+	}
+	glUniformMatrix4fv(glGetUniformLocation(shader, "view"), glm::value_ptr(cam->view));
+	glUniformMatrix4fv(glGetUniformLocation(shader, "projection"), glm::value_ptr(cam->projection));
+	glUniform3fv(glGetUniformLocation(shader, "viewPos"), glm::value_ptr(cam->position));
+}
+
 int main() {
 	char vertex_shader_path[] = "./shaders/shader.vert";
 	char fragment_shader_path[] = "./shaders/shader.frag";
@@ -107,7 +117,6 @@ int main() {
 	char *fragment_shader_source = nullptr;
 	char *info = new char[1024];
 	int W {}, H {};
-	Program shader = Program({GL_ARRAY_BUFFER, GL_ELEMENT_ARRAY_BUFFER});//
 	glfwInit();
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -127,18 +136,19 @@ int main() {
 	}
 	glfwGetFramebufferSize(window, &W, &H);
 	glViewport(0, 0, W, H);
-	Program shaders = Program({GL_ARRAY_BUFFER, GL_ELEMENT_ARRAY_BUFFER});
-	shaders.compile_shader(vertex_shader_path, GL_VERTEX_SHADER);
-	shaders.compile_shader(fragment_shader_path, GL_FRAGMENT_SHADER);
-	shaders.configure_VA_attribs(
+	Program shader = Program({GL_ARRAY_BUFFER, GL_ELEMENT_ARRAY_BUFFER});
+	shader.compile_shader(vertex_shader_path, GL_VERTEX_SHADER);
+	shader.compile_shader(fragment_shader_path, GL_FRAGMENT_SHADER);
+	shader.configure_VA_attribs(
 		{3, 2, 3},
 		{GL_FLOAT, GL_FLOAT, GL_FLOAT},
 		{GL_FALSE, GL_FALSE, GL_FALSE},
 		{5 * sizeof(float), 5 * sizeof(float), 5 * sizeof(float)},
 		{(void*)0, (void*)(3 * sizeof(float)), (void*)(6 * sizeof(float))}
 	);
-	shaders.buffer_data(GL_ARRAY_BUFFER, sizeof(cube_vertex_data), cube_vertex_data, GL_STATIC_DRAW);
-	shaders.buffer_data(GL_ELEMENT_ARRAY_BUFFER, sizeof(cube_element_data), cube_element_data, GL_STATIC_DRAW);
+	shader.uniform_callback = *uniform_callback();
+	shader.buffer_data(GL_ARRAY_BUFFER, sizeof(cube_vertex_data), cube_vertex_data, GL_STATIC_DRAW);
+	shader.buffer_data(GL_ELEMENT_ARRAY_BUFFER, sizeof(cube_element_data), cube_element_data, GL_STATIC_DRAW);
 	glfwTerminate();
 	return 0;
 }

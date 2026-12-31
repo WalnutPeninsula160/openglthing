@@ -41,7 +41,7 @@ GLuint newColorTexture(void *color, GLenum t) {
 	glBindTexture(GL_TEXTURE_2D, 0);
 }
 
-Object::Object(Program *shader, GLint _indices, GLsizei _instances, GLenum _mode) {
+Object::Object(Program *shader, GLint _indices, GLsizei _instances, GLenum _mode, void _uniforms_callback) {
 	if (!instances) {
 		std::cerr << "Cannot initialize object with no instances\n";
 		exit(-1);
@@ -51,6 +51,7 @@ Object::Object(Program *shader, GLint _indices, GLsizei _instances, GLenum _mode
 	indices = _indices;
 	instances = _instances;
 	mode = _mode;
+	uniforms_callback = _uniforms_callback;
 }
 
 Object::~Object() {}

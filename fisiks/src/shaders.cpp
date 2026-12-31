@@ -1,13 +1,6 @@
 #include "shaders.hpp"
 #include <cassert>
 
-#define UNIFORM_VIEWPOS_LOC glGetUniformLocation(shader_program, "viewPos")
-#define UNIFORM_AMBIENT_LOC glGetUniformLocation(shader_program, "material.ambient")
-#define UNIFORM_DIFFUSE_LOC glGetUniformLocation(shader_program, "material.diffuse")
-#define UNIFORM_SPECULAR_ID glGetUniformLocation(shader_program, "material.specular")
-#define UNIFORM_GLOSS_ID glGetUniformLocation(shader_program, "material.gloss")
-#define UNIFORM_TEX_ID glGetUniformLocationb(shader_program, "TEX")
-
 char *read_file(const char *path) { 
 	FILE *file = std::fopen(path, "rb");
 	char *result;
@@ -167,9 +160,7 @@ void Program::draw_object(Object *obj) {
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, buffers[GL_ELEMENT_ARRAY_BUFFER].id);
 	// use program and pass uniforms
 	glUseProgram(shader_program);
-	glUniform3fv(glGetUniformLocation(shader_program, "viewPos"), uniforms.at(0).data_ptr);
-	glUniform3fv(glGetUniformLocation(shader_program, "material.ambient"), uniforms.at(1).data_ptr);
-	glUniform3fv(glGetUniformLocation(shader_program, "material.diffuse"), uniforms.at(MAT_DIFFUSE_ID).data);
+	uniforms_callback(this);
 	// actually draw the object
 	if (obj->instances > 1) {
 		glDrawElementsInstanced(obj->mode, obj->indices, obj->index_type, obj->indices_ptr, obj->instances);

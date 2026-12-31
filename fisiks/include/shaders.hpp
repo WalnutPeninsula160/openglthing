@@ -26,11 +26,6 @@ struct buffer_t {
 	GLuint id {};
 };
 
-struct uniform_t {
-	GLuint id {};
-	void *data_ptr = nullptr;
-};
-
 struct framebuffer_t {
 	GLuint fbo {};
 	GLuint tex {};
@@ -45,7 +40,6 @@ class Program {
 		size_t vertex_size;
 		GLuint shader_program, VAO;
 		GLsizei width, height;
-		std::vector<uniform_t> uniforms;
 		std::vector<glm::mat4> model;
 		std::vector<glm::mat3> Normalize;
 		glm::mat4 projection, view;

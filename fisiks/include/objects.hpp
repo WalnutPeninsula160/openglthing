@@ -51,6 +51,7 @@ class Object {
 		GLsizei count {};
 		GLint first {};
 		void *indices_ptr = nullptr;
+		void *uniforms_callback = nullptr;
 		size_t indices {}, instances {};
 		GLenum mode, index_type;
 		Object(Program *shader, GLint indices, GLsizei instances, GLenum );
