@@ -3,7 +3,6 @@ layout (location = 0) in vec3 vertPosition;
 layout (location = 1) in vec2 TexCoords;
 layout (location = 2) in vec3 vertNormal;
 
-uniform vec3 Color;
 uniform mat4 model[4];
 uniform mat4 view;
 uniform mat4 projection;

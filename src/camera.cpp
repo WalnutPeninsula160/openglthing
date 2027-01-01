@@ -3,7 +3,7 @@
 #include <cmath>
 #include <iostream>
 
-CAMERA new_camera(CAMERA *result, std::array<float, 3> pos, std::array<float, 3> target) {
+Camera new_camera(Camera *result, std::array<float, 3> pos, std::array<float, 3> target) {
 	result->position = glm::make_vec3(pos.data());
 	result->vec_backward = glm::normalize(result->position - glm::make_vec3(target.data()));
 	result->vec_right = glm::normalize(glm::cross(glm::vec3(0.f, 1.f, 0.f), result->vec_backward));
@@ -15,13 +15,13 @@ CAMERA new_camera(CAMERA *result, std::array<float, 3> pos, std::array<float, 3>
 }
 
 
-void move_camera(CAMERA *camera, glm::vec3 direction) {
+void move_camera(Camera *camera, glm::vec3 direction) {
 	camera->position += direction;
 	camera->target += direction;
 	camera->view = glm::lookAt(camera->position, camera->position - camera->vec_backward, camera->vec_up);
 }
 
-void rotate_camera(CAMERA *camera, float delta_roll, float delta_pitch, float delta_yaw) {
+void rotate_camera(Camera *camera, float delta_roll, float delta_pitch, float delta_yaw) {
 	glm::vec3 front;
 	camera->roll += delta_roll;
 	camera->pitch += delta_pitch;
@@ -39,7 +39,7 @@ void rotate_camera(CAMERA *camera, float delta_roll, float delta_pitch, float de
 	camera->view = glm::lookAt(camera->position, camera->position + front, camera->vec_up);
 }
 
-void rotate_camera_around_target(CAMERA *camera, glm::vec3 plane_normal, float theta) {
+void rotate_camera_around_target(Camera *camera, glm::vec3 plane_normal, float theta) {
 	glm::mat4 rotation_matrix = glm::rotate(glm::mat4(1.f), theta, plane_normal);
 	glm::vec4 position_vec4 = rotation_matrix * glm::vec4(camera->position, 1.f);
 	camera->position = glm::vec3(position_vec4);

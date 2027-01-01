@@ -7,7 +7,7 @@
 #include "glm/gtc/matrix_transform.hpp"
 #include "glm/gtc/type_ptr.hpp"
 
-struct CAMERA {
+struct Camera {
 	glm::mat4 view;
 	glm::vec3 position;
 	glm::vec3 target;
@@ -19,10 +19,10 @@ struct CAMERA {
 	float yaw;
 };
 
-CAMERA new_camera(CAMERA *camera, std::array<float, 3> pos, std::array<float, 3> target);
+Camera new_camera(Camera *camera, std::array<float, 3> pos, std::array<float, 3> target);
 
-void move_camera(CAMERA *camera, glm::vec3 direction);
+void move_camera(Camera *camera, glm::vec3 direction);
 
-void rotate_camera(CAMERA *camera, float delta_roll, float delta_pitch, float delta_yaw);
+void rotate_camera(Camera *camera, float delta_roll, float delta_pitch, float delta_yaw);
 
-void rotate_camera_around_target(CAMERA *camera, glm::vec3 plane, float theta);
+void rotate_camera_around_target(Camera *camera, glm::vec3 plane, float theta);

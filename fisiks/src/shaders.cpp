@@ -1,5 +1,6 @@
 #include "shaders.hpp"
 #include <cassert>
+#include <utility>
 
 char *read_file(const char *path) { 
 	FILE *file = std::fopen(path, "rb");
@@ -138,7 +139,7 @@ void Program::buffer_append_data(GLenum buffer_type, GLsizeiptr siz, const void 
 }
 
 // vertex attribute locations are expected to be in numerical order (0, 1, 2, 3, ...)
-void Program::configure_VA_attribs(std::vector<GLenum> types, std::vector<GLint> sizes, std::vector<GLboolean> normalized, std::vector<GLsizei> strides, std::vector<const void*> pointers) {
+void Program::config_VA_attribs(std::vector<GLenum> types, std::vector<GLint> sizes, std::vector<GLboolean> normalized, std::vector<GLsizei> strides, std::vector<const void*> pointers) {
 	assert(types.size() == sizes.size());
 	assert(sizes.size() == normalized.size());
 	assert(normalized.size() == strides.size());
@@ -153,6 +154,11 @@ void Program::configure_VA_attribs(std::vector<GLenum> types, std::vector<GLint>
 	}
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	glBindVertexArray(VAO);
+}
+
+void config_uniforms(std::vector<GLint> locs, std::vector<void*> ptrs) {
+	this->uniform_locs = std::move(locs);
+	this->uniform_ptrs = std::move(ptrs);
 }
 
 void Program::draw_object(Object *obj) {

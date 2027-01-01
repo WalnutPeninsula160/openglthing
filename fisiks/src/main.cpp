@@ -12,13 +12,10 @@
 #include "glm/glm.hpp"
 #include "glm/gtc/matrix_transform.hpp"
 #include "glm/gtc/type_ptr.hpp"
-// general include
-
-// standard library include
+// custom include
 #include "objects.hpp"
 #include "shaders.hpp"
-
-// boo
+#include "camera.hpp"
 
 #define SCR_WIDTH 900
 #define SCR_HEIGHT 600
@@ -102,12 +99,12 @@ void keystroke_callback(GLFWwindow *window, int key, int scancode, int action, i
 
 void uniform_callback(Program *shader, Object *obj, Camera *cam) {
 	for(size_t i {}; i < obj->instances; i++) {
-		glUniformMatrix4fv(glGetUniformLocation(shader, "model"), glm::value_ptr(obj->models.at(i)));
-		glUniformMatrix3fv(glGetUniformLocation(shader, "Normalize"), glm::value_ptr(obj->Normals.at(i)));
+		glUniformMatrix4fv(glGetUniformLocation(shader->shader_program, "model"), 1, GL_FALSE, glm::value_ptr(obj->models.at(i)));
+		glUniformMatrix3fv(glGetUniformLocation(shader->shader_program, "Normalize"), 1, GL_FALSE, glm::value_ptr(obj->Normals.at(i)));
 	}
-	glUniformMatrix4fv(glGetUniformLocation(shader, "view"), glm::value_ptr(cam->view));
-	glUniformMatrix4fv(glGetUniformLocation(shader, "projection"), glm::value_ptr(cam->projection));
-	glUniform3fv(glGetUniformLocation(shader, "viewPos"), glm::value_ptr(cam->position));
+	glUniformMatrix4fv(glGetUniformLocation(shader->shader_program, "view"), 1, GL_FALSE, glm::value_ptr(cam->view));
+	glUniformMatrix4fv(glGetUniformLocation(shader->shader_program, "projection"), 1, GL_FALSE, glm::value_ptr(cam->projection));
+	glUniform3fv(glGetUniformLocation(shader->shader_program, "viewPos"), 1, glm::value_ptr(cam->position));
 }
 
 int main() {
@@ -146,7 +143,17 @@ int main() {
 		{5 * sizeof(float), 5 * sizeof(float), 5 * sizeof(float)},
 		{(void*)0, (void*)(3 * sizeof(float)), (void*)(6 * sizeof(float))}
 	);
-	shader.uniform_callback = *uniform_callback();
+	shader.config_uniforms(
+		{
+			glGetUniformLocation(shader.shader_program, "view"),
+			glGetUniformLocation(shader.program, "projection"),
+			glGetUniformLocation(shader.program, "model"),
+			glGetUniformLocation(shader.program, "Normalize"),
+			glGetUniformLocation(shader.program, "viewPos"),
+		},
+		{
+			glm::value_ptr(
+	);
 	shader.buffer_data(GL_ARRAY_BUFFER, sizeof(cube_vertex_data), cube_vertex_data, GL_STATIC_DRAW);
 	shader.buffer_data(GL_ELEMENT_ARRAY_BUFFER, sizeof(cube_element_data), cube_element_data, GL_STATIC_DRAW);
 	glfwTerminate();
